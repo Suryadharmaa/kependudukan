@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>3D Interactive Globe Example</title>
+  <style>
+    html, body { margin: 0; overflow: hidden; height: 100%; }
+    #globeViz { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="globeViz"></div>
+  <script type="module">
+    import Globe from 'https://cdn.skypack.dev/globe.gl';
+    
+    const globe = Globe()(document.getElementById('globeViz'))
+      .globeImageUrl('//unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
+      .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png')
+      .backgroundColor('#000011')
+      .showAtmosphere(true)
+      .atmosphereColor('#4268d6');
+
+    globe.controls().autoRotate = true;
+    globe.controls().autoRotateSpeed = 0.5;
+  </script>
+</body>
+</html>
